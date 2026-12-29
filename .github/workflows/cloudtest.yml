@@ -1,0 +1,24 @@
+name: Cloud reach test
+on:
+  push:
+    branches: [cloud-test]
+    paths: [cloudtest.py, .github/workflows/cloudtest.yml]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 cloudtest.py
+      - name: Save result to cloud-test-results branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp cloudtest-result.json /tmp/r.json
+          git checkout --orphan cloud-test-results
+          git rm -rfq .
+          cp /tmp/r.json result.json
+          git add result.json
+          git commit -qm "cloud test result $(date -u +%FT%TZ)"
+          git push -f origin cloud-test-results
