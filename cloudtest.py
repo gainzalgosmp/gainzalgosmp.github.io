@@ -18,7 +18,7 @@ for h in ['gainzalgo','danieltradezzz','roz.trades']:
     w={}
     if ids:
         s2,wt=get('https://www.youtube.com/watch?v='+ids[0])
-        w={'status':s2,'publishDate':(re.search(r'"publishDate":"([^"]+)"',wt) or [None,None])[1] if s2==200 else None,'viewCount':(re.search(r'"viewCount":"(\d+)"',wt) or [None,None])[1] if s2==200 else None,'consent':'consent.youtube' in wt}
+        w={'status':s2,'publishDate':(re.search(r'"(?:publishDate|uploadDate)":\{?"?(?:simpleText":")?([^"]+)"',wt) or [None,None])[1] if s2==200 else None,'dateText':(re.search(r'"dateText":\{"simpleText":"([^"]+)"',wt) or [None,None])[1] if s2==200 else None,'itemprop':(re.search(r'itemprop="(?:datePublished|uploadDate)" content="([^"]+)"',wt) or [None,None])[1] if s2==200 else None,'viewCount':(re.search(r'"viewCount":"(\d+)"',wt) or [None,None])[1] if s2==200 else None,'consent':'consent.youtube' in wt}
     R['youtube:'+h]={'status':st,'ids':len(ids),'watch':w,'consentPage':'consent.youtube' in t}
     time.sleep(2)
 # Instagram (signed out)
@@ -31,7 +31,7 @@ for h in ['gab.charts','trades.kang']:
     except Exception as ex: info['err']=str(ex)[:80];info['body']=t[:200]
     R['instagram:'+h]=info
     s3,t3=get(f'https://www.instagram.com/{h}/reels/')
-    R['instagram:'+h]['html']={'status':s3,'login_wall':'loginForm' in t3 or '/accounts/login' in t3[:5000],'len':len(t3)}
+    R['instagram:'+h]['html']={'status':s3,'len':len(t3),'shortcodes':len(set(re.findall(r'"code":"([\w-]{11})"',t3))),'play_count':len(re.findall(r'"(?:play_count|video_view_count|view_count)":\d+',t3)),'has_known':'DhcTSZbM8oJ' in t3 or 'Dha0JHkPk_I' in t3}
     time.sleep(3)
 # TikTok
 for h in ['dan.tradezz','gainzalgo']:
