@@ -179,14 +179,35 @@
   <p class="sub" id="sub">Loading the list from the sheet…</p>
 
   <nav class="tabs" role="tablist">
-    <button type="button" id="tabViews" class="on" onclick="showTab('views')">📊 Views</button>
+    <button type="button" id="tabSmp" class="on" onclick="showTab('smp')">📋 SMP</button>
+    <button type="button" id="tabViews" onclick="showTab('views')">📊 Views</button>
     <button type="button" id="tabBoard" onclick="showTab('board')">🏆 Leaderboard</button>
     <button type="button" id="tabLdp" onclick="showTab('ldp')">🗓️ LDP</button>
     <button type="button" id="tabCm" onclick="showTab('cm')">💬 Comments</button>
     <button type="button" id="tabVr" onclick="showTab('vr')">🔥 Viral</button>
     <button type="button" id="tabDy" onclick="showTab('dy')">📅 Daily views</button>
   </nav>
-  <div id="viewsTab">
+  <div id="smpTab">
+  <div class="tiles" id="smpTiles"></div>
+  <div class="card">
+    <div class="tools">
+      <input id="q2" type="search" placeholder="Search a name or @handle…" aria-label="Search the SMP list">
+    </div>
+    <h3 class="sect">🔗 Links</h3>
+    <div class="tablewrap">
+      <table class="linkstbl">
+        <thead>
+          <tr>
+            <th>#</th><th class="sort" data-sort="name">Name</th>
+            <th class="sep">TikTok</th><th>Instagram</th><th>YouTube</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+  </div>
+  <div id="viewsTab" hidden>
   <div class="tiles" id="tiles"></div>
 
   <div class="card">
@@ -212,18 +233,6 @@
         <option value="yt">Sort: YouTube views</option>
         <option value="name">Sort: name (A–Z)</option>
       </select>
-    </div>
-    <h3 class="sect">🔗 Links</h3>
-    <div class="tablewrap">
-      <table class="linkstbl">
-        <thead>
-          <tr>
-            <th>#</th><th class="sort" data-sort="name">Name</th>
-            <th class="sep">TikTok</th><th>Instagram</th><th>YouTube</th>
-          </tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
     </div>
     <h3 class="sect">👁️ Views</h3>
     <div class="tablewrap">
@@ -470,8 +479,9 @@ function startTracker() {
 
   function render(people) {
     var sum = function (k) { return people.reduce(function (s, r) { return s + r[k]; }, 0); };
-    var tEl = document.getElementById('tiles'); tEl.textContent = '';
-    [['Total views', sum('total'), null], ['TikTok views', sum('tt'), 'var(--tt)'], ['Instagram views', sum('ig'), 'var(--ig)'], ['YouTube views', sum('yt'), 'var(--yt)'], ['People tracked', people.length, null], ['TikTok correct bio link', 'BIO:tiktok', 'var(--tt)'], ['Instagram correct bio link', 'BIO:instagram', 'var(--ig)'], ['YouTube correct bio link', 'BIO:youtube', 'var(--yt)'], ['TikTok 1K+ followers', 'FOL', 'var(--tt)'], ['Links not working', 'BROKEN', null]].forEach(function (t) {
+    var tEl0 = document.getElementById('tiles'), tEl1 = document.getElementById('smpTiles'), tEl; tEl0.textContent = ''; tEl1.textContent = '';
+    [['Total views', sum('total'), null], ['TikTok views', sum('tt'), 'var(--tt)'], ['Instagram views', sum('ig'), 'var(--ig)'], ['YouTube views', sum('yt'), 'var(--yt)'], ['People tracked', people.length, null], ['TikTok correct bio link', 'BIO:tiktok', 'var(--tt)'], ['Instagram correct bio link', 'BIO:instagram', 'var(--ig)'], ['YouTube correct bio link', 'BIO:youtube', 'var(--yt)'], ['TikTok 1K+ followers', 'FOL', 'var(--tt)'], ['Links not working', 'BROKEN', null]].forEach(function (t, ti) {
+      tEl = ti < 4 ? tEl0 : tEl1;
       var c = document.createElement('div'); c.className = 'card tile';
       var k = document.createElement('div'); k.className = 'k';
       if (t[2]) { var d = document.createElement('span'); d.className = 'dot'; d.style.background = t[2]; k.appendChild(d); }
@@ -1011,13 +1021,13 @@ function startTracker() {
 </script>
 <script>
 function showTab(t) {
-  var tabs = { views: ['viewsTab', 'tabViews', ''], board: ['boardTab', 'tabBoard', '#leaderboard'], ldp: ['ldpTab', 'tabLdp', '#ldp'], cm: ['cmTab', 'tabCm', '#comments'], vr: ['vrTab', 'tabVr', '#viral'], dy: ['dyTab', 'tabDy', '#daily'] };
-  if (!tabs[t]) t = 'views';
+  var tabs = { smp: ['smpTab', 'tabSmp', ''], views: ['viewsTab', 'tabViews', '#views'], board: ['boardTab', 'tabBoard', '#leaderboard'], ldp: ['ldpTab', 'tabLdp', '#ldp'], cm: ['cmTab', 'tabCm', '#comments'], vr: ['vrTab', 'tabVr', '#viral'], dy: ['dyTab', 'tabDy', '#daily'] };
+  if (!tabs[t]) t = 'smp';
   Object.keys(tabs).forEach(function (k) { document.getElementById(tabs[k][0]).hidden = k !== t; document.getElementById(tabs[k][1]).className = k === t ? 'on' : ''; });
   var h = tabs[t][2];
   if (location.hash !== h) history.replaceState(null, '', h || location.pathname + location.search);
 }
-document.addEventListener('DOMContentLoaded', function () { if (location.hash === '#leaderboard') showTab('board'); else if (location.hash === '#ldp') showTab('ldp'); else if (location.hash === '#comments') showTab('cm'); else if (location.hash === '#viral') showTab('vr'); else if (location.hash === '#daily') showTab('dy'); });
+document.addEventListener('DOMContentLoaded', function () { var q = document.getElementById('q'), q2 = document.getElementById('q2'); if (q && q2) { q2.addEventListener('input', function () { q.value = q2.value; q.dispatchEvent(new Event('input')); }); q.addEventListener('input', function () { q2.value = q.value; }); } if (location.hash === '#views') showTab('views'); else if (location.hash === '#leaderboard') showTab('board'); else if (location.hash === '#ldp') showTab('ldp'); else if (location.hash === '#comments') showTab('cm'); else if (location.hash === '#viral') showTab('vr'); else if (location.hash === '#daily') showTab('dy'); });
 </script>
 </body>
 </html>
