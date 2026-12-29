@@ -1,0 +1,83 @@
+{
+ "sheet": {
+  "status": 200,
+  "rows": 19
+ },
+ "youtube:gainzalgo": {
+  "status": 200,
+  "ids": 48,
+  "watch": {
+   "status": 200,
+   "publishDate": "Dec 29, 2026",
+   "dateText": "Dec 29, 2026",
+   "itemprop": null,
+   "viewCount": "14",
+   "consent": false
+  },
+  "consentPage": false
+ },
+ "youtube:danieltradezzz": {
+  "status": 200,
+  "ids": 48,
+  "watch": {
+   "status": 200,
+   "publishDate": "Dec 29, 2026",
+   "dateText": "Dec 29, 2026",
+   "itemprop": null,
+   "viewCount": "11",
+   "consent": false
+  },
+  "consentPage": false
+ },
+ "youtube:roz.trades": {
+  "status": 200,
+  "ids": 48,
+  "watch": {
+   "status": 200,
+   "publishDate": "Dec 29, 2026",
+   "dateText": "Dec 29, 2026",
+   "itemprop": null,
+   "viewCount": "97",
+   "consent": false
+  },
+  "consentPage": false
+ },
+ "instagram:gab.charts": {
+  "status": 429,
+  "err": "Expecting value: line 1 column 1 (char 0)",
+  "body": "",
+  "html": {
+   "status": 200,
+   "len": 487956,
+   "shortcodes": 0,
+   "play_count": 0,
+   "has_known": false
+  }
+ },
+ "instagram:trades.kang": {
+  "status": 429,
+  "err": "Expecting value: line 1 column 1 (char 0)",
+  "body": "",
+  "html": {
+   "status": 200,
+   "len": 487961,
+   "shortcodes": 0,
+   "play_count": 0,
+   "has_known": false
+  }
+ },
+ "tiktok:dan.tradezz": {
+  "status": 200,
+  "len": 408899,
+  "sc": 0,
+  "vc": 31,
+  "items": 0
+ },
+ "tiktok:gainzalgo": {
+  "status": 200,
+  "len": 409872,
+  "sc": 0,
+  "vc": 436,
+  "items": 0
+ }
+}
